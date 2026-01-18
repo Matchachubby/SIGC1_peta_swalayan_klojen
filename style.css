@@ -1,0 +1,281 @@
+:root{
+  --primary:#166534;      /* hijau tua */
+  --secondary:#4d7c0f;    /* olive */
+  --bg:#f7f9f7;
+  --text:#1f2933;
+  --radius:18px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(180deg,#f7f9f7,#ecefed);
+  color:var(--text);
+}
+
+/* HEADER */
+header{
+  background:url("images/swalayan.jpg") center/cover;
+  padding:6rem 1rem;
+  text-align:center;
+  color:#fff;
+  position:relative;
+}
+
+header::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.45);
+}
+
+header *{position:relative}
+
+header h1{
+  font-size:2.6rem;
+  margin-bottom:.6rem;
+}
+
+.hero-btn{
+  margin-top:2rem;
+}
+
+/* CONTAINER */
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:2.5rem 1rem;
+}
+
+/* SECTION */
+.section{
+  background:#fff;
+  border-radius:var(--radius);
+  padding:2.5rem;
+  margin-bottom:2.5rem;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+  border:1px solid rgba(0,0,0,.04);
+}
+
+.section h2{
+  color:var(--primary);
+  margin-bottom:1rem;
+}
+
+.profile h2 {
+  text-align: left;
+  margin-left: 0;
+}
+
+
+/* BUTTON */
+.btn{
+  padding:.9rem 2.4rem;
+  border-radius:999px;
+  text-decoration:none;
+  font-weight:600;
+  display:inline-block;
+}
+
+.btn-primary{
+  background:var(--primary);
+  color:#fff;
+}
+
+.btn-outline{
+  border:2px solid var(--primary);
+  color:var(--primary);
+}
+
+.btn:hover{
+  opacity:.9;
+}
+
+/* STATS */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1.5rem;
+  margin-top:2rem;
+}
+
+.stat{
+  background:#f1f5f1;
+  padding:2rem;
+  text-align:center;
+  border-radius:var(--radius);
+}
+
+.stat h3{
+  font-size:2.4rem;
+  color:var(--primary);
+}
+
+/* FEATURES */
+.features{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:1.5rem;
+}
+
+.feature{
+  background:rgba(22,101,52,.06);
+  padding:1.8rem;
+  border-radius:var(--radius);
+}
+
+.feature i{
+  font-size:2rem;
+  color:var(--secondary);
+  margin-bottom:.7rem;
+}
+
+.feature h3{
+  margin-bottom:.4rem;
+}
+
+/* MAP */
+.map-embed{
+  width:100%;
+  height:550px;
+  border-radius:var(--radius);
+  overflow:hidden;
+  margin-top:1.5rem;
+  margin-bottom:2rem; 
+}
+
+.map-embed iframe{
+  width:100%;
+  height:100%;
+  border:none;
+}
+
+/* PREVIEW */
+.preview img{
+  width:100%;
+  border-radius:var(--radius);
+}
+
+/* SWALAYAN */
+.store-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f9faf8;
+    padding: 18px 22px;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+.store-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.store-img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid #e5e5e5;
+}
+
+.store-info h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.store-info p {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.store-action a {
+    margin-left: 14px;
+    font-size: 1.1rem;
+    color: #2f5d50;
+    transition: 0.3s;
+}
+
+.store-action a:hover {
+    color: #1e3f36;
+}
+
+.swalayan-scroll{
+  max-height:420px;        /* tinggi area scroll */
+  overflow-y:auto;         /* aktifkan scroll */
+  padding-right:8px;
+}
+
+/* scrollbar halus */
+.swalayan-scroll::-webkit-scrollbar{
+  width:6px;
+}
+
+.swalayan-scroll::-webkit-scrollbar-thumb{
+  background:#c2c8c2;
+  border-radius:10px;
+}
+
+/* PROFIL */
+.profile-section{
+  text-align:left; /* judul mengikuti section lain */
+}
+
+/* Judul */
+.profile-title{
+  margin-bottom:1.5rem;
+}
+
+/* Isi tetap center */
+.profile-content{
+  text-align:center;
+}
+
+.profile-logo{
+  width:110px;
+  margin-bottom:1rem;
+}
+
+.profile-social{
+  display:flex;
+  justify-content:center;
+  gap:1.5rem;
+  margin-top:1.5rem;
+}
+
+.profile-social a{
+  font-size:1.6rem;
+  color:var(--primary);
+  transition:0.3s;
+}
+
+.profile-social a:hover{
+  transform:scale(1.15);
+}
+
+/* FOOTER */
+footer{
+  background:#1f2933;
+  color:#fff;
+  text-align:center;
+  padding:2.5rem 1rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .store-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .store-action {
+        align-self: flex-end;
+    }
+}
+

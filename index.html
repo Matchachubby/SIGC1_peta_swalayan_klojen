@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>WebGIS Persebaran Swalayan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Peta Tematik Lokasi Swalayan</h1>
+  <p>WebGIS Persebaran Swalayan di Kecamatan Klojen, Kota Malang</p>
+
+  <div class="hero-btn">
+    <a href="petatematik/index.html" target="_blank" class="btn btn-primary">
+      Jelajahi Peta
+    </a>
+  </div>
+</header>
+
+<main class="container">
+
+<!-- DESKRIPSI -->
+<section class="section">
+  <h2>Deskripsi Proyek</h2>
+  <p>
+    Proyek WebGIS ini dikembangkan untuk memvisualisasikan persebaran swalayan
+    di Kecamatan Klojen, Kota Malang. Melalui peta interaktif berbasis web,
+    pengguna dapat mengakses informasi lokasi swalayan serta melakukan analisis
+    spasial sebagai dasar pengambilan keputusan.
+  </p>
+
+  <div class="stats">
+    <div class="stat">
+      <h3>20</h3>
+      <p>Swalayan</p>
+    </div>
+    <div class="stat">
+      <h3>14</h3>
+      <p>Layer Peta</p>
+    </div>
+        <div class="stat">
+      <h3>11</h3>
+      <p>Kelurahan</p>
+    </div>
+        <div class="stat">
+      <h3>1</h3>
+      <p>Kecamatan</p>
+    </div>
+  </div>
+</section>
+
+<!-- TUJUAN & MANFAAT -->
+<section class="section">
+  <h2>Tujuan dan Manfaat</h2>
+
+  <div class="features">
+    <div class="feature">
+      <i class="fa-solid fa-map-location-dot"></i>
+      <h3>Visualisasi Persebaran</h3>
+      <p>Menyajikan lokasi swalayan dalam bentuk peta interaktif.</p>
+    </div>
+
+    <div class="feature">
+      <i class="fa-solid fa-store"></i>
+      <h3>Strategi Lokasi Bisnis</h3>
+      <p>Mendukung analisis lokasi swalayan yang strategis.</p>
+    </div>
+
+    <div class="feature">
+      <i class="fa-solid fa-chart-line"></i>
+      <h3>Dukungan Keputusan</h3>
+      <p>Membantu perencanaan wilayah berbasis data spasial.</p>
+    </div>
+
+    <div class="feature">
+      <i class="fa-solid fa-users"></i>
+      <h3>Akses Informasi Publik</h3>
+      <p>Memudahkan masyarakat menemukan swalayan terdekat.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEKNOLOGI -->
+<section class="section">
+  <h2>Teknologi yang Digunakan</h2>
+
+  <div class="features">
+    <div class="feature">
+      <i class="fa-solid fa-layer-group"></i>
+      <h3>QGIS</h3>
+      <p>Pengolahan dan analisis data spasial.</p>
+    </div>
+
+    <div class="feature">
+      <i class="fa-solid fa-map"></i>
+      <h3>Leaflet</h3>
+      <p>Peta interaktif berbasis web.</p>
+    </div>
+
+    <div class="feature">
+      <i class="fa-solid fa-code"></i>
+      <h3>HTML, CSS, JavaScript</h3>
+      <p>Pengembangan antarmuka WebGIS.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LAYOUT PETA -->
+<section class="section">
+  <h2>Layout Peta</h2>
+  <p class="section-desc">
+  Berikut adalah tampilan statis peta tematik yang menunjukkan persebaran swalayan
+  beserta elemen kartografi pendukung seperti batas administrasi, jaringan jalan,
+  dan legenda peta.
+</p>
+  <div class="preview">
+    <img src="images/SwalayanMalang.png" alt="Layout Peta">
+  </div>
+  <div class="buttons">
+  <a href="images/SwalayanMalang.png" download class="btn btn-outline">
+    Unduh Peta
+  </a>
+</div>
+</section>
+
+<!-- PETA INTERAKTIF -->
+<section class="section">
+    <h2>Peta Interaktif</h2>
+    <p>Klik peta di bawah untuk menjelajahi WebGIS secara langsung.</p>
+  
+    <div class="map-embed">
+      <iframe 
+        src="PetaTematik/index.html"
+        loading="lazy"
+        width="100%"
+        height="500"
+        style="border:none; border-radius:16px;">
+      </iframe>
+    </div>
+  
+    <div class="buttons">
+      <a href="PetaTematik/index.html" target="_blank" class="btn btn-outline">
+        Buka Peta di Tab Baru
+      </a>
+    </div>
+  </section>
+  
+
+<!-- DAFTAR SWALAYAN -->
+<section class="section">
+  <h2>Daftar Swalayan</h2>
+
+<div class="swalayan-scroll">
+  <div class="swalayan-list">
+  <div class="store-card">
+    <div class="store-left">
+        <img src="images/ratu.webp" alt="Ratu Swalayan" class="store-img">
+
+        <div class="store-info">
+            <h4>Ratu Swalayan</h4>
+            <p>Jl. Agus Salim No.18</p>
+        </div>
+    </div>
+
+    <div class="store-action">
+        <a href="tel:0341369150" title="Telepon">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <a href="https://maps.app.goo.gl/BtNVJwiH8BHAruxG9" target="_blank" title="Lihat Lokasi">
+            <i class="fa-solid fa-location-dot"></i>
+        </a>
+    </div>
+</div>
+
+<div class="store-card">
+    <div class="store-left">
+        <img src="images/lailai.jpg" alt="Ratu Swalayan" class="store-img">
+
+        <div class="store-info">
+            <h4>LaiLai Market</h4>
+            <p>Jl. Arjuno No.36, Oro-oro Dowo</p>
+        </div>
+    </div>
+
+    <div class="store-action">
+        <a href="tel:0895622253081" title="Telepon">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <a href="https://maps.app.goo.gl/4gw9CV98Ssc1oaG2A" target="_blank" title="Lihat Lokasi">
+            <i class="fa-solid fa-location-dot"></i>
+        </a>
+    </div>
+</div>
+
+<div class="store-card">
+  <div class="store-left">
+      <img src="images/avia.jpg" alt="Ratu Swalayan" class="store-img">
+
+      <div class="store-info">
+          <h4>Avia Swalayan</h4>
+          <p>Jl. Jaksa Agung Suprapto No.1B, Oro-oro Dowo</p>
+      </div>
+  </div>
+
+  <div class="store-action">
+      <a href="tel:082128163800" title="Telepon">
+          <i class="fa-solid fa-phone"></i>
+      </a>
+      <a href="https://maps.app.goo.gl/hLzJt2c3ZiuYozpRA" target="_blank" title="Lihat Lokasi">
+          <i class="fa-solid fa-location-dot"></i>
+      </a>
+  </div>
+</div>
+
+<div class="store-card">
+    <div class="store-left">
+        <img src="images/utama.webp" alt="Ratu Swalayan" class="store-img">
+
+        <div class="store-info">
+            <h4>Utama Swalayan & Grosir</h4>
+            <p>Jl. Dokter Cipto No.22, Klojen</p>
+        </div>
+    </div>
+
+    <div class="store-action">
+        <a href="tel:0341332445" title="Telepon">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <a href="https://maps.app.goo.gl/7FxDew76Pw9mqfmz6" target="_blank" title="Lihat Lokasi">
+            <i class="fa-solid fa-location-dot"></i>
+        </a>
+    </div>
+</div>
+
+<div class="store-card">
+    <div class="store-left">
+        <img src="images/swalayan.jpg" alt="Ratu Swalayan" class="store-img">
+
+        <div class="store-info">
+            <h4>Toko Divas</h4>
+            <p>Jl. Kawi No.29, Bareng</p>
+        </div>
+    </div>
+
+    <div class="store-action">
+        <a href="tel:0341562430" title="Telepon">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <a href="https://maps.app.goo.gl/aYk8J6GfSqAe8v3P6" target="_blank" title="Lihat Lokasi">
+            <i class="fa-solid fa-location-dot"></i>
+        </a>
+    </div>
+</div>
+
+<div class="store-card">
+    <div class="store-left">
+        <img src="images/ranch.webp" alt="Ratu Swalayan" class="store-img">
+
+        <div class="store-info">
+            <h4>Rach Market Pulosari</h4>
+            <p>Jl. Kawi Atas No.58, Gading Kasri</p>
+        </div>
+    </div>
+
+    <div class="store-action">
+        <a href="tel:03415089596" title="Telepon">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <a href="https://maps.app.goo.gl/hSE1MUWprBzyKMt86" target="_blank" title="Lihat Lokasi">
+            <i class="fa-solid fa-location-dot"></i>
+        </a>
+    </div>
+</div>
+
+<div class="store-card">
+    <div class="store-left">
+        <img src="images/superindo.webp" alt="Ratu Swalayan" class="store-img">
+
+        <div class="store-info">
+            <h4>Superindo Langsep</h4>
+            <p>Jl. Raya Langsep No.3, Bareng</p>
+        </div>
+    </div>
+
+    <div class="store-action">
+        <a href="tel:0341588907" title="Telepon">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <a href="https://maps.app.goo.gl/3f9EtUSHQ5oqXXWXA" target="_blank" title="Lihat Lokasi">
+            <i class="fa-solid fa-location-dot"></i>
+        </a>
+    </div>
+</div>
+
+<div class="store-card">
+    <div class="store-left">
+        <img src="images/swalayan.jpg" alt="Ratu Swalayan" class="store-img">
+
+        <div class="store-info">
+            <h4>Rubelan ABC</h4>
+            <p>Jl. Galunggung No.4, Gading Kasri</p>
+        </div>
+    </div>
+
+    <div class="store-action">
+        <a href="tel:0341563740" title="Telepon">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <a href="https://maps.app.goo.gl/Hw6HfSxBnitmnwrD7" target="_blank" title="Lihat Lokasi">
+            <i class="fa-solid fa-location-dot"></i>
+        </a>
+    </div>
+</div>
+
+<div class="store-card">
+    <div class="store-left">
+        <img src="images/swalayan.jpg" alt="Ratu Swalayan" class="store-img">
+
+        <div class="store-info">
+            <h4>Jeddah Mart</h4>
+            <p>Jl. Brigjend. Katamso No.14, Kauman</p>
+        </div>
+    </div>
+
+    <div class="store-action">
+        <a href="tel:081216554658" title="Telepon">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <a href="https://maps.app.goo.gl/ekxbRs5ddqY2EiKx8" target="_blank" title="Lihat Lokasi">
+            <i class="fa-solid fa-location-dot"></i>
+        </a>
+    </div>
+</div>
+
+<div class="store-card">
+    <div class="store-left">
+        <img src="images/dewadewi.webp" alt="Ratu Swalayan" class="store-img">
+
+        <div class="store-info">
+            <h4>Toko Dewa Dewi Kyai Tamin</h4>
+            <p>Jl. Kyai Tamin No.18, Sukoharjo</p>
+        </div>
+    </div>
+
+    <div class="store-action">
+        <a href="tel:03413012345" title="Telepon">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <a href="https://maps.app.goo.gl/WkzqBdbChVHK7LLZ6" target="_blank" title="Lihat Lokasi">
+            <i class="fa-solid fa-location-dot"></i>
+        </a>
+    </div>
+</div>
+
+<div class="store-card">
+  <div class="store-left">
+      <img src="images/transmart.webp" alt="Ratu Swalayan" class="store-img">
+
+      <div class="store-info">
+          <h4>Transmart MX Malang</h4>
+          <p>Jl. Veteran No.8, Penanggungan</p>
+      </div>
+  </div>
+
+  <div class="store-action">
+      <a href="tel:082110171359" title="Telepon">
+          <i class="fa-solid fa-phone"></i>
+      </a>
+      <a href="https://maps.app.goo.gl/mAVReRpTJ6S8xJ8M6" target="_blank" title="Lihat Lokasi">
+          <i class="fa-solid fa-location-dot"></i>
+      </a>
+  </div>
+</div>
+
+<div class="store-card">
+  <div class="store-left">
+      <img src="images/hypermart.webp" alt="Ratu Swalayan" class="store-img">
+
+      <div class="store-info">
+          <h4>Hypermart - Malang Town Square</h4>
+          <p>Jl. Veteran No.2, Penanggungan</p>
+      </div>
+  </div>
+
+  <div class="store-action">
+      <a href="tel:081383324916" title="Telepon">
+          <i class="fa-solid fa-phone"></i>
+      </a>
+      <a href="https://maps.app.goo.gl/XyyTmxHX58hygjH19" target="_blank" title="Lihat Lokasi">
+          <i class="fa-solid fa-location-dot"></i>
+      </a>
+  </div>
+</div>
+
+<div class="store-card">
+  <div class="store-left">
+      <img src="images/indomaret.webp" alt="Ratu Swalayan" class="store-img">
+
+      <div class="store-info">
+          <h4>Indomaret Fresh Drive Thru Bandung Malang</h4>
+          <p>Jl. Bandung No.36a, Penanggungan</p>
+      </div>
+  </div>
+
+  <div class="store-action">
+      <a href="tel:" title="Telepon">
+          <i class="fa-solid fa-phone"></i>
+      </a>
+      <a href="https://maps.app.goo.gl/cceuNDKsLVbfPUU58" target="_blank" title="Lihat Lokasi">
+          <i class="fa-solid fa-location-dot"></i>
+      </a>
+  </div>
+</div>
+
+<div class="store-card">
+  <div class="store-left">
+      <img src="images/indomaret2.webp" alt="Ratu Swalayan" class="store-img">
+
+      <div class="store-info">
+          <h4>Indomaret Fresh Nusakambangan</h4>
+          <p>Jl. Nusakambangan, Kasin</p>
+      </div>
+  </div>
+
+  <div class="store-action">
+      <a href="tel:08885523770" title="Telepon">
+          <i class="fa-solid fa-phone"></i>
+      </a>
+      <a href="https://maps.app.goo.gl/WN45RUvvpUgS9oUX8" target="_blank" title="Lihat Lokasi">
+          <i class="fa-solid fa-location-dot"></i>
+      </a>
+  </div>
+</div>
+
+<div class="store-card">
+  <div class="store-left">
+      <img src="images/indomaret3.webp" alt="Ratu Swalayan" class="store-img">
+
+      <div class="store-info">
+          <h4>Indomaret Basuki Rahmat</h4>
+          <p>Jl. Jenderal Basuki Rahmat No.95A, Klojen</p>
+      </div>
+  </div>
+
+  <div class="store-action">
+      <a href="tel:" title="Telepon">
+          <i class="fa-solid fa-phone"></i>
+      </a>
+      <a href="https://maps.app.goo.gl/vUSNGPuMkHAWTVBb9" target="_blank" title="Lihat Lokasi">
+          <i class="fa-solid fa-location-dot"></i>
+      </a>
+  </div>
+</div>
+
+<div class="store-card">
+  <div class="store-left">
+      <img src="images/indomaret4.webp" alt="Ratu Swalayan" class="store-img">
+
+      <div class="store-info">
+          <h4>Indomaret Ijen 77B SImpang Balapan</h4>
+          <p>Jl. Besar Ijen No.79, Oro-oro Dowo</p>
+      </div>
+  </div>
+
+  <div class="store-action">
+      <a href="tel:" title="Telepon">
+          <i class="fa-solid fa-phone"></i>
+      </a>
+      <a href="https://maps.app.goo.gl/RtAn6zqG1zByTXQo7" target="_blank" title="Lihat Lokasi">
+          <i class="fa-solid fa-location-dot"></i>
+      </a>
+  </div>
+</div>
+
+<div class="store-card">
+  <div class="store-left">
+      <img src="images/alfamart.webp" alt="Ratu Swalayan" class="store-img">
+
+      <div class="store-info">
+          <h4>Alfamart Pangsud Malang</h4>
+          <p>Jl. Pattimura No. 71, Klojen</p>
+      </div>
+  </div>
+
+  <div class="store-action">
+      <a href="tel:1500959" title="Telepon">
+          <i class="fa-solid fa-phone"></i>
+      </a>
+      <a href="https://maps.app.goo.gl/oZYjbuWCFMGezS5N8" target="_blank" title="Lihat Lokasi">
+          <i class="fa-solid fa-location-dot"></i>
+      </a>
+  </div>
+</div>
+
+<div class="store-card">
+  <div class="store-left">
+      <img src="images/alfamart2.jpg" alt="Ratu Swalayan" class="store-img">
+
+      <div class="store-info">
+          <h4>Alfamart Pahlawan Trip</h4>
+          <p>Jl. Pahlawan Trip Kel No.25, Kauman</p>
+      </div>
+  </div>
+
+  <div class="store-action">
+      <a href="tel:1500959" title="Telepon">
+          <i class="fa-solid fa-phone"></i>
+      </a>
+      <a href="https://maps.app.goo.gl/v3fGC6g2Xfm61evi9 " target="_blank" title="Lihat Lokasi">
+          <i class="fa-solid fa-location-dot"></i>
+      </a>
+  </div>
+</div>
+
+<div class="store-card">
+  <div class="store-left">
+      <img src="images/alfamart3.webp" alt="Ratu Swalayan" class="store-img">
+
+      <div class="store-info">
+          <h4>Alfamart Gading Kasri</h4>
+          <p>Jl. Galunggung No.45, Gading Kasri</p>
+      </div>
+  </div>
+
+  <div class="store-action">
+      <a href="tel:1500959" title="Telepon">
+          <i class="fa-solid fa-phone"></i>
+      </a>
+      <a href="https://maps.app.goo.gl/NsEdCznnd65HzWFRA" target="_blank" title="Lihat Lokasi">
+          <i class="fa-solid fa-location-dot"></i>
+      </a>
+  </div>
+</div>
+
+<div class="store-card">
+  <div class="store-left">
+      <img src="images/alfamart4.jpg" alt="Ratu Swalayan" class="store-img">
+
+      <div class="store-info">
+          <h4>Alfamart Wahid Hasyim</h4>
+          <p>Jl. Kyai H. Wahid Hasyim No.4, Kauman</p>
+      </div>
+  </div>
+
+  <div class="store-action">
+      <a href="tel:08558801143" title="Telepon">
+          <i class="fa-solid fa-phone"></i>
+      </a>
+      <a href="https://maps.app.goo.gl/VaCRdK3UQKF7M3rW8" target="_blank" title="Lihat Lokasi">
+          <i class="fa-solid fa-location-dot"></i>
+      </a>
+  </div>
+</div>
+
+      </div>
+</div> 
+    </div>
+  </div>
+</section>
+
+<!-- PROFIL -->
+<section class="section profile-section">
+
+  <h2 class="profile-title">Profil Pembuat</h2>
+
+  <div class="profile-content">
+    <img src="images/logokampus.png" class="profile-logo" alt="Logo Kampus">
+
+    <h3 class="profile-name">Yola Pratika</h3>
+    <p class="profile-nim">NIM : 23201148</p>
+    <p class="profile-prodi">Teknik Informatika</p>
+    <p class="profile-campus">Institut Teknologi dan Bisnis Asia Malang</p>
+
+    <div class="profile-social">
+      <a href="https://www.instagram.com/yola.atika" target="_blank" aria-label="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a href="https://wa.me/6282208842171" target="_blank" aria-label="WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+      <a href="mailto:yolapratika144@gmail.com" aria-label="Email">
+        <i class="fa-solid fa-envelope"></i>
+      </a>
+    </div>
+  </div>
+
+</section>
+
+
+</main>
+
+<footer>
+  <p>© 2026 WebGIS Persebaran Swalayan</p>
+</footer>
+
+</body>
+</html>
